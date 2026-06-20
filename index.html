@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=no">
+    <title>CWT Tournament Center</title>
+    
+    <!-- Premium Cyber Athletics Typography & Functional Icon Packs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Teko:wght@600;900&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. HYPER-PREMIUM DESIGN SYSTEM MATRIX
+           ========================================== */
+        :root {
+            --bg-main: #020306;
+            --bg-surface: #070b14;
+            --bg-card: rgba(10, 16, 30, 0.45);
+            --border-glow: rgba(0, 255, 204, 0.25);
+            --border-dim: rgba(255, 255, 255, 0.03);
+            
+            --neon-cyan: #00ffcc; 
+            --neon-violet: #8200ff;
+            --neon-pink: #ff0055;
+            --neon-amber: #ff9900;
+            
+            --gradient-primary: linear-gradient(135deg, #00ffcc 0%, #8200ff 100%);
+            --gradient-dark: linear-gradient(180deg, rgba(7, 11, 20, 0.2) 0%, #020306 100%);
+            
+            --text-light: #ffffff;
+            --text-muted: #647997;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                radial-gradient(var(--border-dim) 1px, transparent 1px), 
+                radial-gradient(circle at 50% 0%, rgba(0, 255, 204, 0.08), transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(130, 0, 255, 0.08), transparent 50%);
+            background-size: 20px 20px, 100% 100%, 100% 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shake-active {
+            animation: arenaRumble 0.3s cubic-bezier(.36,.07,.19,.97) both;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* ==========================================
+           2. DYNAMIC HERO ARENA
+           ========================================== */
+        .hero-header {
+            background: var(--gradient-dark), 
+                        url('https://images.unsplash.com/photo-1540747737956-37872e7e5821?auto=format&fit=crop&q=80&w=800') center/cover no-repeat;
+            height: 23vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--gradient-primary);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .hero-overlay h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 0.8;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            background: linear-gradient(180deg, #ffffff 40%, #7d96b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-overlay h1 span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 6px;
+        }
+
+        /* ==========================================
+           2B. HIGH-CONTRAST NEON CHAT TICKER SCROLLER
+           ========================================== */
+        .ticker-wrapper {
+            background: #0d0614;
+            border-top: 2px solid var(--neon-cyan);
+            border-bottom: 2px solid var(--neon-pink);
+            padding: 12px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem; 
+            color: #ffff00; 
+            font-weight: 800;
+            box-shadow: inset 0 0 15px rgba(255, 0, 85, 0.2), 0 4px 15px rgba(0,0,0,0.5);
+            text-shadow: 0 0 6px rgba(255, 255, 0, 0.6);
+        }
+
+        .ticker-track {
+            display: inline-block;
+            animation: scrollTicker 30s linear infinite;
+            padding-left: 100%;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            margin-right: 70px;
+        }
+
+        .ticker-item span {
+            color: var(--neon-cyan);
+            border-right: 2px solid var(--neon-pink);
+            padding-right: 10px;
+            margin-right: 8px;
+        }
+
+        /* ==========================================
+           2C. TACTICAL SOUNDBOARD HUB
+           ========================================== */
+        .soundboard-section {
+            max-width: 620px;
+            margin: 18px auto 0 auto;
+            padding: 0 16px;
+        }
+        
+        .soundboard-title {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .soundboard-title i {
+            color: var(--neon-cyan);
+        }
+
+        .soundboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .sound-pad {
+            background: rgba(14, 21, 37, 0.8);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 10px;
+            padding: 12px 4px;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.15s ease;
+        }
+
+        .sound-pad i {
+            font-size: 0.95rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sound-pad:active {
+            transform: scale(0.92);
+            background: var(--bg-main);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--border-glow);
+        }
+
+        /* ==========================================
+           3. SLIDING ENHANCED CAPSULE INTERFACE
+           ========================================== */
+        .filter-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            display: flex;
+            justify-content: center;
+            padding: 14px 16px;
+            background: rgba(2, 3, 6, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            margin-top: 18px;
+        }
+
+        .filter-container {
+            background: rgba(14, 21, 37, 0.7);
+            padding: 4px;
+            border-radius: 14px;
+            display: flex;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .filter-bg-slider {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            height: calc(100% - 8px);
+            width: calc(33.333% - 5px);
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            z-index: 1;
+            transition: transform 0.35s cubic-bezier(0.25, 1, 0.3, 1);
+            box-shadow: 0 4px 15px rgba(0, 255, 204, 0.35);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 0;
+            flex: 1;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .filter-btn.active {
+            color: #020306;
+        }
+
+        /* ==========================================
+           4. PREMIUM SECTION ARCHITECTURE
+           ========================================== */
+        .section-zone {
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 24px 0 8px 0;
+        }
+
+        .section-zone.hidden-zone {
+            display: none !important;
+        }
+
+        .section-title {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0 16px 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+        }
+
+        .title-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-content i {
+            font-size: 1.3rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.08) 0%, transparent 100%);
+            margin-left: 15px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding: 0 16px;
+        }
+
+        .media-card.featured-wide {
+            grid-column: span 2;
+        }
+
+        /* ==========================================
+           5. PREMIUM TECH CARDS WITH FRAME BORDERS
+           ========================================== */
+        .media-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-dim);
+            padding: 6px; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-transform-style: preserve-3d;
+            transform-style: preserve-3d;
+            transform: translate3d(0,0,0);
+            will-change: transform, opacity;
+            
+            opacity: 0;
+            animation: cardEntrance 0.5s cubic-bezier(0.25, 1, 0.3, 1) forwards;
+            animation-delay: calc(var(--card-delay) * 35ms);
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .media-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; width: 12px; height: 12px;
+            border-top: 2px solid rgba(255,255,255,0.15);
+            border-right: 2px solid rgba(255,255,255,0.15);
+            border-radius: 0 16px 0 0;
+            pointer-events: none;
+        }
+
+        .media-card:active {
+            transform: scale(0.96) translate3d(0,0,0);
+            background-color: rgba(14, 22, 38, 0.95);
+            border-color: var(--neon-cyan);
+        }
+
+        .media-viewport {
+            position: relative;
+            width: 100%;
+            background: #04060b;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            padding-top: 56.25%;
+        }
+
+        .media-viewport img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* IMAGE NOT UPLOADED STATE */
+        .upload-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #070c16 0%, #030509 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px;
+            z-index: 4;
+        }
+
+        .upload-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 200%; height: 200%;
+            background-image: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 10px 10px;
+            top: -50%; left: -50%;
+        }
+
+        .placeholder-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .placeholder-content i {
+            font-size: 1.4rem;
+            color: var(--neon-amber);
+            text-shadow: 0 0 12px rgba(255, 153, 0, 0.4);
+            margin-bottom: 2px;
+        }
+
+        .placeholder-content span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #92a9c4;
+        }
+
+        .placeholder-content small {
+            font-size: 0.58rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--neon-cyan);
+            background: rgba(0, 255, 204, 0.08);
+            padding: 1px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 255, 204, 0.15);
+            margin-top: 2px;
+        }
+
+        /* Play Trigger Badges */
+        .video-overlay-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            background: rgba(2, 3, 6, 0.8);
+            border: 2px solid var(--neon-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+            z-index: 5;
+        }
+
+        .video-overlay-icon::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 5px 0 5px 9px;
+            border-color: transparent transparent transparent var(--neon-pink);
+            margin-left: 3px;
+        }
+
+        .live-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--neon-pink);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--neon-pink);
+            z-index: 6;
+            animation: pulse 1.5s infinite;
+        }
+
+        .card-details {
+            padding: 12px 6px 4px 6px;
+        }
+
+        .label-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .type-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        .video-card .type-badge {
+            background: rgba(255, 0, 85, 0.08);
+            color: var(--neon-pink);
+            border: 1px solid rgba(255, 0, 85, 0.15);
+        }
+
+        .image-card .type-badge {
+            background: rgba(255, 170, 0, 0.08);
+            color: var(--neon-amber);
+            border: 1px solid rgba(255, 170, 0, 0.15);
+        }
+
+        .item-index {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 800;
+        }
+
+        .card-details h3 {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ==========================================
+           6. INTERACTIVE FLOATING HYPE ENGINE BUTTON
+           ========================================== */
+        .hype-floating-button {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            background: var(--gradient-primary);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 255, 204, 0.4);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hype-floating-button i {
+            font-size: 1.1rem;
+            color: #020306;
+        }
+
+        .hype-floating-button span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            font-weight: 900;
+            color: #020306;
+            margin-top: 2px;
+        }
+
+        /* ==========================================
+           7. LIGHTBOX INTERFACE MODAL
+           ========================================== */
+        .lightbox-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(2, 3, 6, 0.98);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .lightbox-modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            width: 94%;
+            margin: 0 auto;
+            transform: scale(0.95);
+            transition: transform 0.25s cubic-bezier(0.25, 1, 0.3, 1);
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            padding: 5px;
+            background: #090e1a;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+        }
+
+        .lightbox-modal.active .modal-box { transform: scale(1); }
+
+        .modal-viewport {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; 
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-viewport img,
+        .modal-viewport iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            object-fit: contain;
+        }
+
+        .modal-info-panel { padding: 20px 12px 10px 12px; }
+        .modal-info-panel h2 { font-size: 1.2rem; font-weight: 800; margin-top: 6px; line-height: 1.3; }
+
+        .close-modal-btn {
+            position: absolute;
+            bottom: 45px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 56px;
+            background: rgba(14, 21, 37, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1010;
+        }
+
+        /* ==========================================
+           8. TAILWIND HIGH-TECH ALIGNED FOOTER
+           ========================================== */
+        footer.max-w-6xl {
+            max-width: 1152px;
+            margin: 54px auto 28px auto;
+            padding-left: 16px;
+            padding-right: 16px;
+            padding-top: 24px;
+            text-align: center;
+            border-top: 1px solid rgba(30, 41, 59, 0.6);
+            font-size: 0.75rem;
+            color: #6b7280;
+            letter-spacing: 0.05em;
+        }
+        
+        .space-y-2 > * + * { margin-top: 8px; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-gray-400 { color: #9ca3af; }
+        .text-green-500 { color: #22c55e; }
+        .text-transparent { color: transparent; }
+        .bg-clip-text { -webkit-background-clip: text; background-clip: text; }
+        .bg-gradient-to-r { background-image: linear-gradient(to right, #00ffcc, #8200ff); }
+        .font-black { font-weight: 900; }
+        .tracking-widest { letter-spacing: 0.15em; }
+        .uppercase { text-transform: uppercase; }
+
+        /* Animation Matrices */
+        @keyframes scrollTicker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.9); }
+        }
+        @keyframes arenaRumble {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(3px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
+            40%, 60% { transform: translate3d(5px, 0, 0); }
+        }
+        .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; display: inline-block; }
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+    </style>
+</head>
+<body id="arena-hull">
+
+    <!-- Cinematic Premium Arena Header Layout -->
+    <header class="hero-header">
+        <div class="hero-overlay">
+            <h1>CWT CLASH <span>BATTLEGROUNDS</span></h1>
+            <p>[ OVERLOAD TELEMETRY ONLINE ]</p>
+        </div>
+    </header>
+
+    <!-- HIGH-CONTRAST NEON CRICKET TICKER SCROLLER -->
+    <div class="ticker-wrapper">
+        <div class="ticker-track">
+            <div class="ticker-item">⚡ <span>CWT STATS:</span> Ek ke baad ek, ye laaye hain tauhfe anek!</div>
+            <div class="ticker-item">🏆 <span>CHAMPION DUGOUT:</span> Haar ke jabde se haath daalke nikaal laaye CWT Cup! 🔥</div>
+            <div class="ticker-item">🏏 <span>LEGENDARY MOMENT:</span> Ballebaaz crease ke itna bahar nikle ki dhoni ne pehle chai pi, phir akhbaar padha aur phir jaakar stumpout kiya. ☕📰</div>
+            <div class="ticker-item">🚕 <span>RUN MACHINE:</span> Virat agar taxi hote toh unka meter 100 se shuru hota! 📈</div>
+            <div class="ticker-item">💥 <span>ARENA WARNING:</span> Pite hue bowler aur phate hue collar ki koi izzat nahin! 💀</div>
+        </div>
+    </div>
+
+    <!-- NATIVE CYBER SOUNDBOARD HUB MODULE -->
+    <section class="soundboard-section">
+        <h3 class="soundboard-title"><i class="fa-solid fa-volume-high"></i> CWT Dynamic Soundboard</h3>
+        <div class="soundboard-grid">
+            <button class="sound-pad" onclick="playSound('airhorn')">
+                <i class="fa-bullhorn fa-solid"></i> Air Horn
+            </button>
+            <button class="sound-pad" onclick="playSound('laser')">
+                <i class="fa-bolt-lightning fa-solid"></i> Laser Drop
+            </button>
+            <button class="sound-pad" onclick="playSound('coin')">
+                <i class="fa-coins fa-solid"></i> Win Ding
+            </button>
+            <button class="sound-pad" onclick="playSound('cheer')">
+                <i class="fa-solid fa-users"></i> Stadium Cheer
+            </button>
+        </div>
+    </section>
+
+    <!-- Floating Hype Machine Switch Button -->
+    <button class="hype-floating-button" id="hype-trigger">
+        <i class="fa-solid fa-fire-flame-curved"></i>
+        <span id="hype-level">1.0X HYPE</span>
+    </button>
+
+    <!-- Sliding Capsule Control Interface Navigation -->
+    <div class="filter-wrapper">
+        <div class="filter-container">
+            <div class="filter-bg-slider" id="filter-slider"></div>
+            <button class="filter-btn active" data-filter="all" data-index="0">All</button>
+            <button class="filter-btn" data-filter="video" data-index="1">🎬 Videos</button>
+            <button class="filter-btn" data-filter="image" data-index="2">📸 Photos</button>
+        </div>
+    </div>
+
+    <!-- Main Segment Content Zones -->
+    <main>
+        <section id="video-zone" class="section-zone">
+            <h2 class="section-title"><span class="title-content"><i class="fa-solid fa-bolt"></i> Broadcast Reels</span></h2>
+            <div class="gallery-grid" id="video-grid"></div>
+        </section>
+
+        <section id="image-zone" class="section-zone">
+            <h2 class="section-title"><span class="title-content"><i class="fa-solid fa-crosshairs"></i> Arena Snapshots</span></h2>
+            <div class="gallery-grid" id="image-grid"></div>
+        </section>
+    </main>
+
+    <!-- Fullscreen Mobile Lightbox Interface Viewport -->
+    <div class="lightbox-modal" id="lightbox-modal">
+        <div class="modal-box">
+            <div class="modal-viewport" id="modal-viewport"></div>
+            <div class="modal-info-panel">
+                <span class="type-badge" id="modal-badge">Tag</span>
+                <h2 id="modal-title">Highlight Title</h2>
+            </div>
+        </div>
+        <button class="close-modal-btn" id="close-modal-btn">✕</button>
+    </div>
+
+    <!-- PREMIUM HIGH-TECH FOOTER CREDITS -->
+    <footer class="max-w-6xl mx-auto px-4 mt-12 mb-6 text-center border-t border-slate-800/60 pt-6 text-xs text-gray-500 font-cyber tracking-wider space-y-2">
+        <p>© 2026 CWT. All Rights Reserved.</p>
+        <p class="text-[11px] text-gray-400">
+            Website Engineered with <i class="fa-solid fa-heart text-green-500 animate-pulse"></i> by 
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-cyan-400 font-black tracking-widest uppercase">LALA</span>
+        </p>
+    </footer>
+
+    <script>
+        // Premium High-Performance Web Audio API Synthesizer 
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            
+            const gainNode = audioCtx.createGain();
+            gainNode.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+            
+            if (type === 'cheer') {
+                const duration = 2.6;
+                const bufferSize = audioCtx.sampleRate * duration;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                
+                let lastOut = 0.0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    data[i] = (lastOut + (0.02 * white)) / 1.02;
+                    lastOut = data[i];
+                    data[i] *= 3.8; 
+                }
+                
+                const noiseSource = audioCtx.createBufferSource();
+                noiseSource.buffer = buffer;
+                
+                const crowdFilter = audioCtx.createBiquadFilter();
+                crowdFilter.type = 'lowpass';
+                crowdFilter.frequency.setValueAtTime(280, now);
+                crowdFilter.frequency.exponentialRampToValueAtTime(1150, now + 0.18); 
+                crowdFilter.frequency.exponentialRampToValueAtTime(220, now + duration); 
+                
+                const voiceFrequencies = [230, 285, 340];
+                for (let i = 0; i < voiceFrequencies.length; i++) {
+                    const vOsc = audioCtx.createOscillator();
+                    const vGain = audioCtx.createGain();
+                    const vFilter = audioCtx.createBiquadFilter();
+                    
+                    vOsc.type = 'sawtooth';
+                    vOsc.frequency.setValueAtTime(voiceFrequencies[i], now);
+                    vOsc.frequency.linearRampToValueAtTime(voiceFrequencies[i] * 1.25, now + 0.2);
+                    vOsc.frequency.linearRampToValueAtTime(voiceFrequencies[i] * 0.85, now + duration);
+                    
+                    vFilter.type = 'bandpass';
+                    vFilter.frequency.setValueAtTime(voiceFrequencies[i] * 1.4, now);
+                    vFilter.Q.setValueAtTime(3.5, now); 
+                    
+                    vOsc.connect(vFilter);
+                    vFilter.connect(vGain);
+                    vGain.connect(crowdFilter);
+                    
+                    vGain.gain.setValueAtTime(0.0, now);
+                    vGain.gain.linearRampToValueAtTime(0.07, now + 0.12);
+                    vGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    
+                    vOsc.start(now);
+                    vOsc.stop(now + duration);
+                }
+                
+                noiseSource.connect(crowdFilter);
+                crowdFilter.connect(gainNode);
+                
+                gainNode.gain.setValueAtTime(0.0, now);
+                gainNode.gain.linearRampToValueAtTime(0.65, now + 0.16); 
+                gainNode.gain.exponentialRampToValueAtTime(0.35, now + 0.7); 
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration); 
+                
+                noiseSource.start(now);
+                noiseSource.stop(now + duration);
+                return;
+            }
+            
+            const osc = audioCtx.createOscillator();
+            osc.connect(gainNode);
+            
+            if (type === 'airhorn') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(420, now);
+                osc.frequency.linearRampToValueAtTime(440, now + 0.08);
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.linearRampToValueAtTime(0.01, now + 0.4);
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } else if (type === 'laser') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.exponentialRampToValueAtTime(110, now + 0.3);
+                gainNode.gain.setValueAtTime(0.25, now);
+                gainNode.gain.linearRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'coin') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(987.77, now);
+                osc.frequency.setValueAtTime(1318.51, now + 0.08);
+                gainNode.gain.setValueAtTime(0.15, now);
+                gainNode.gain.linearRampToValueAtTime(0.01, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            }
+        }
+
+        // Configured Video Array Core (Second Video sets CWT Selection, rest map to pwUv3bbOH-o)
+        const videoMedia = [
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Grand Opening Highlights', layout: 'featured-wide', tag: 'Ceremony' },
+            { type: 'video', source: 'Ag3GTRjDzBI', title: 'CWT Player Selection', layout: 'normal', tag: 'Match Video' },
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Top 5 Tournament Wickets', layout: 'normal', tag: 'Compilation' },
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Powerplay Boundary Deep-Dive', layout: 'featured-wide', tag: 'Analysis' },
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Dressing Room Pre-Game Speech', layout: 'normal', tag: 'Behind Scenes' },
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Match Day 3: Super Over Extended', layout: 'normal', tag: 'Match Video' },
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Run-Out Precision Check', layout: 'normal', tag: 'Analysis' },
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Mid-Stage Press Conference', layout: 'featured-wide', tag: 'Press Conf' },
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Quarter-Finals Masterclass', layout: 'normal', tag: 'Match Video' },
+            { type: 'video', source: 'pwUv3bbOH-o', title: 'Grand Finale Cinematic Film', layout: 'featured-wide', tag: 'Docu' }
+        ];
+
+        // Configured Photo Array Core (First Photo title sets Venue, tag sets Aesthetic)
+        const imageMedia = [
+            { type: 'image', source: '1.png', title: 'Venue', layout: 'normal', tag: 'Aesthetic' },
+            { type: 'image', source: '2.png', title: 'Official Captains Coin Toss', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '3.png', title: 'Diving Boundary Catch Frame', layout: 'normal', tag: 'Epic Shot' },
+            { type: 'image', source: '4.png', title: 'Opening Batsmen Walkout', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '5.png', title: 'Victory Huddle Breakthrough', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '6.png', title: 'Umpire DRS Synchronization Check', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '7.png', title: 'Batsman Half-Century Gesture', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '8.png', title: 'Packed Stands Waving Giant Flags', layout: 'normal', tag: 'Crowd Cam' },
+            { type: 'image', source: '9.png', title: 'Fast Bowler Release Stride', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '10.png', title: 'Dugout Bench Exploding in Joy', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '11.png', title: 'Gold Trophy Standing at Pitch Side', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '12.png', title: 'Groundsmen Prepping Track Square', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '13.png', title: 'Flawless Cover Drive Action Shot', layout: 'normal', tag: 'Epic Shot' },
+            { type: 'image', source: '14.png', title: 'Coach Last Over Strategy Sheet', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '15.png', title: 'Wicketkeeper Airborne Catch', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '16.png', title: 'Stadium Roof Against Sunset Sky', layout: 'normal', tag: 'Aesthetic' },
+            { type: 'image', source: '17.png', title: 'Players Refreshments at Break', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '18.png', title: 'Player of Match Presentation', layout: 'normal', tag: 'Photo' },
+            { type: 'image', source: '19.png', title: 'Squad Posing with Winners Medals', layout: 'normal', tag: 'Ceremony' },
+            { type: 'image', source: '20.png', title: 'Fireworks Display Lighting Sky', layout: 'normal', tag: 'Closing' }
+        ];
+
+        function getYoutubeThumb(id) { 
+            return 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg'; 
+        }
+
+        function populateZone(containerId, items) {
+            const grid = document.getElementById(containerId);
+            if (!grid) return;
+            grid.innerHTML = '';
+            const fragment = document.createDocumentFragment();
+            
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'media-card ' + item.type + '-card ' + item.layout;
+                card.style.setProperty('--card-delay', index);
+                
+                let thumbSrc = item.type === 'video' ? getYoutubeThumb(item.source) : item.source;
+                let videoPlayUI = item.type === 'video' ? '<div class="video-overlay-icon"></div><div class="live-dot"></div>' : '';
+                
+                card.innerHTML = `
+                    <div class="media-viewport">
+                        ${videoPlayUI}
+                        <img src="${thumbSrc}" alt="${item.title}">
+                    </div>
+                    <div class="card-details">
+                        <div class="label-group">
+                            <span class="type-badge">${item.tag}</span>
+                            <span class="item-index">// ${String(index + 1).padStart(2, '0')}</span>
+                        </div>
+                        <h3>${item.title}</h3>
+                    </div>
+                `;
+
+                const currentImg = card.querySelector('.media-viewport img');
+                if (item.type === 'image' && currentImg) {
+                    currentImg.addEventListener('error', function() {
+                        this.style.display = 'none';
+                        const viewport = card.querySelector('.media-viewport');
+                        const placeholder = document.createElement('div');
+                        placeholder.className = 'upload-placeholder';
+                        placeholder.innerHTML = `
+                            <div class="placeholder-content">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span>Image Not Uploaded</span>
+                                <small>${item.source}</small>
+                            </div>`;
+                        viewport.appendChild(placeholder);
+                        card.setAttribute('data-error-state', 'true');
+                    }, { once: true });
+                }
+
+                card.addEventListener('click', () => openHighlight(item, card.getAttribute('data-error-state')));
+                fragment.appendChild(card);
+            });
+            grid.appendChild(fragment);
+        }
+
+        function openHighlight(item, isErrorState) {
+            const modal = document.getElementById('lightbox-modal');
+            const modalViewport = document.getElementById('modal-viewport');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBadge = document.getElementById('modal-badge');
+            if (!modal || !modalViewport) return;
+            
+            modalViewport.innerHTML = '';
+            modalTitle.textContent = item.title;
+            modalBadge.textContent = item.tag;
+            
+            if (item.type === 'video') {
+                modalBadge.style.background = 'rgba(255, 0, 85, 0.1)';
+                modalBadge.style.color = 'var(--neon-pink)';
+                modalViewport.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.source}?autoplay=1&rel=0&modestbranding=1" allowfullscreen></iframe>`;
+            } else {
+                modalBadge.style.background = 'rgba(255, 170, 0, 0.1)';
+                modalBadge.style.color = 'var(--neon-amber)';
+                if (isErrorState === 'true') {
+                    modalViewport.innerHTML = `<div class="upload-placeholder"><div class="placeholder-content"><i class="fa-solid fa-compass-drafting"></i><span>Asset Missing</span><small>Upload "${item.source}" to root.</small></div></div>`;
+                } else {
+                    const bigImg = document.createElement('img'); bigImg.src = item.source; modalViewport.appendChild(bigImg);
+                }
+            }
+            modal.classList.add('active');
+        }
+
+        function closeHighlight() {
+            const modal = document.getElementById('lightbox-modal');
+            const modalViewport = document.getElementById('modal-viewport');
+            if (modal) modal.classList.remove('active');
+            setTimeout(() => { if (modalViewport) modalViewport.innerHTML = ''; }, 250);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const closeBtn = document.getElementById('close-modal-btn');
+            const slider = document.getElementById('filter-slider');
+            const videoZone = document.getElementById('video-zone');
+            const imageZone = document.getElementById('image-zone');
+            const hypeBtn = document.getElementById('hype-trigger');
+            const arenaHull = document.getElementById('arena-hull');
+            const hypeLevel = document.getElementById('hype-level');
+            let multiplier = 1.0;
+
+            if (closeBtn) closeBtn.addEventListener('click', closeHighlight);
+
+            if (hypeBtn) {
+                hypeBtn.addEventListener('click', function() {
+                    multiplier += 0.5;
+                    hypeLevel.textContent = multiplier.toFixed(1) + 'X HYPE';
+                    
+                    playSound('cheer');
+                    
+                    arenaHull.classList.add('shake-active');
+                    setTimeout(() => { arenaHull.classList.remove('shake-active'); }, 300);
+                });
+            }
+
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    const btnIndex = this.getAttribute('data-index');
+                    if (slider) slider.style.transform = 'translateX(calc(' + btnIndex * 100 + '% + ' + (btnIndex * 2.5) + 'px))';
+                    const targetFilter = this.getAttribute('data-filter');
+                    
+                    if (targetFilter === 'all') {
+                        videoZone.classList.remove('hidden-zone'); imageZone.classList.remove('hidden-zone');
+                    } else if (targetFilter === 'video') {
+                        videoZone.classList.remove('hidden-zone'); imageZone.classList.add('hidden-zone');
+                    } else if (targetFilter === 'image') {
+                        videoZone.classList.add('hidden-zone'); imageZone.classList.remove('hidden-zone');
+                    }
+                });
+            });
+
+            populateZone('video-grid', videoMedia);
+            populateZone('image-grid', imageMedia);
+        });
+    </script>
+</body>
+</html>
