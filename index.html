@@ -396,7 +396,12 @@
             overflow: hidden;
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.02);
-            padding-top: 56.25%;
+            padding-top: 56.25%; /* Default Widescreen 16:9 Aspect Ratio */
+        }
+
+        /* 1:1 SQUARE ASPECT RATIO STRUCTURAL LOCK */
+        .media-card.square-ratio .media-viewport {
+            padding-top: 100%; /* Forces standard perfect square viewport dimensions */
         }
 
         .media-viewport img {
@@ -676,7 +681,7 @@
         }
 
         /* ==========================================
-           8. TAILWIND HIGH-TECH ALIGNED FOOTER
+           8. HIGH-TECH ALIGNED FOOTER
            ========================================== */
         footer.max-w-6xl {
             max-width: 1152px;
@@ -814,8 +819,11 @@
         </p>
     </footer>
 
+    <!-- =========================================================
+       8. RUNTIME DIRECT EXECUTION CORE ENGINE (NO DOM LABELS)
+       ========================================================= -->
     <script>
-        // Premium High-Performance Web Audio API Synthesizer 
+        // High-Performance Audio Synthesis Mapping
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         
         function playSound(type) {
@@ -920,42 +928,34 @@
             }
         }
 
-        // Configured Video Array Core (Second Video sets CWT Selection, rest map to pwUv3bbOH-o)
+        // Production Videos Matrix Engine (Configured to exactly 9 items)
         const videoMedia = [
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Grand Opening Highlights', layout: 'featured-wide', tag: 'Ceremony' },
-            { type: 'video', source: 'Ag3GTRjDzBI', title: 'CWT Player Selection', layout: 'normal', tag: 'Match Video' },
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Top 5 Tournament Wickets', layout: 'normal', tag: 'Compilation' },
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Powerplay Boundary Deep-Dive', layout: 'featured-wide', tag: 'Analysis' },
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Dressing Room Pre-Game Speech', layout: 'normal', tag: 'Behind Scenes' },
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Match Day 3: Super Over Extended', layout: 'normal', tag: 'Match Video' },
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Run-Out Precision Check', layout: 'normal', tag: 'Analysis' },
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Mid-Stage Press Conference', layout: 'featured-wide', tag: 'Press Conf' },
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Quarter-Finals Masterclass', layout: 'normal', tag: 'Match Video' },
-            { type: 'video', source: 'pwUv3bbOH-o', title: 'Grand Finale Cinematic Film', layout: 'featured-wide', tag: 'Docu' }
+            { type: 'video', source: 'AkeDoPtyu4I', title: 'Official Inaugural Ceremony', layout: 'featured-wide', tag: 'Ceremony' },
+            { type: 'video', source: 'Ag3GTRjDzBI', title: 'CWT Player Selection', layout: 'normal', tag: 'Draft' },
+            { type: 'video', source: 'h-hHagcxqpU', title: 'The CHAMPIONS! Team Night King Lifts the CWT Trophy!', layout: 'featured-wide', tag: 'Champions' },
+            { type: 'video', source: 't-kglFwBiH8', title: 'What a Journey! 🙌 Team Rangers Finish as Runners-Up', layout: 'normal', tag: 'Finals' },
+            { type: 'video', source: 'OhP4PFGYFR0', title: 'Most Disciplined Team! Sree Ganesh Wins Fairplay Award!', layout: 'normal', tag: 'Award' },
+            { type: 'video', source: 'rTymSU5ofXM', title: 'Meet the Crew Behind the Chattis Warrior Tournament!', layout: 'normal', tag: 'Crew' },
+            { type: 'video', source: 'YPFXU3BCIfg', title: 'Chief Guest Arrival at CWT Inaugural!', layout: 'normal', tag: 'Ceremony' },
+            { type: 'video', source: 'i1PGozLmTcM', title: 'When the CWT Commentary is Pure Gold!', layout: 'normal', tag: 'Broadcast' },
+            { type: 'video', source: '4cYworOw8GY', title: 'CWT Champions Lift the Trophy', layout: 'featured-wide', tag: 'Shorts' }
         ];
 
-        // Configured Photo Array Core (First Photo title sets Venue, tag sets Aesthetic)
+        // Production Photos Matrix Engine (Exactly 13 items with 7, 9, 12 as square-ratio)
         const imageMedia = [
             { type: 'image', source: '1.png', title: 'Venue', layout: 'normal', tag: 'Aesthetic' },
-            { type: 'image', source: '2.png', title: 'Official Captains Coin Toss', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '3.png', title: 'Diving Boundary Catch Frame', layout: 'normal', tag: 'Epic Shot' },
-            { type: 'image', source: '4.png', title: 'Opening Batsmen Walkout', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '5.png', title: 'Victory Huddle Breakthrough', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '6.png', title: 'Umpire DRS Synchronization Check', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '7.png', title: 'Batsman Half-Century Gesture', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '8.png', title: 'Packed Stands Waving Giant Flags', layout: 'normal', tag: 'Crowd Cam' },
-            { type: 'image', source: '9.png', title: 'Fast Bowler Release Stride', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '10.png', title: 'Dugout Bench Exploding in Joy', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '11.png', title: 'Gold Trophy Standing at Pitch Side', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '12.png', title: 'Groundsmen Prepping Track Square', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '13.png', title: 'Flawless Cover Drive Action Shot', layout: 'normal', tag: 'Epic Shot' },
-            { type: 'image', source: '14.png', title: 'Coach Last Over Strategy Sheet', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '15.png', title: 'Wicketkeeper Airborne Catch', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '16.png', title: 'Stadium Roof Against Sunset Sky', layout: 'normal', tag: 'Aesthetic' },
-            { type: 'image', source: '17.png', title: 'Players Refreshments at Break', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '18.png', title: 'Player of Match Presentation', layout: 'normal', tag: 'Photo' },
-            { type: 'image', source: '19.png', title: 'Squad Posing with Winners Medals', layout: 'normal', tag: 'Ceremony' },
-            { type: 'image', source: '20.png', title: 'Fireworks Display Lighting Sky', layout: 'normal', tag: 'Closing' }
+            { type: 'image', source: '2.png', title: 'Inaugural Ceremony Highlights', layout: 'normal', tag: 'Ceremony' },
+            { type: 'image', source: '3.png', title: 'Commentator Box Setup', layout: 'normal', tag: 'Broadcast' },
+            { type: 'image', source: '4.png', title: 'Guests & Players Shoot', layout: 'normal', tag: 'Event' },
+            { type: 'image', source: '5.png', title: 'Organisers: Lala, Chandan, Vivek, Jaga', layout: 'featured-wide', tag: 'Crew' },
+            { type: 'image', source: '6.png', title: 'Match Action Snapshot', layout: 'normal', tag: 'Player' },
+            { type: 'image', source: '7.png', title: 'Purple Cap Award (Collected by Papalu)', layout: 'square-ratio', tag: 'Award' }, 
+            { type: 'image', source: '8.png', title: 'Best Fielder: Subham Rout', layout: 'normal', tag: 'Award' },
+            { type: 'image', source: '9.png', title: 'Player Of The Tournament: Biswajit Nayak', layout: 'square-ratio', tag: 'MVP' }, 
+            { type: 'image', source: '10.png', title: 'Runners-Up Captain: Laxmikant Panda', layout: 'normal', tag: 'Captain' },
+            { type: 'image', source: '11.png', title: 'Winning Captain: Biswajit Barik', layout: 'normal', tag: 'Champion' },
+            { type: 'image', source: '12.png', title: 'Tournament Action Moment', layout: 'square-ratio', tag: 'Player' }, 
+            { type: 'image', source: '13.png', title: 'Official Trophy Lifting Celebration', layout: 'featured-wide', tag: 'Champions' }
         ];
 
         function getYoutubeThumb(id) { 
@@ -1048,51 +1048,51 @@
             setTimeout(() => { if (modalViewport) modalViewport.innerHTML = ''; }, 250);
         }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            const closeBtn = document.getElementById('close-modal-btn');
-            const slider = document.getElementById('filter-slider');
-            const videoZone = document.getElementById('video-zone');
-            const imageZone = document.getElementById('image-zone');
-            const hypeBtn = document.getElementById('hype-trigger');
-            const arenaHull = document.getElementById('arena-hull');
-            const hypeLevel = document.getElementById('hype-level');
-            let multiplier = 1.0;
+        // =========================================================
+        // DIRECT EXECUTION INSTANT DEPLOYMENT INNER ENGINE
+        // =========================================================
+        const closeBtn = document.getElementById('close-modal-btn');
+        const slider = document.getElementById('filter-slider');
+        const videoZone = document.getElementById('video-zone');
+        const imageZone = document.getElementById('image-zone');
+        const hypeBtn = document.getElementById('hype-trigger');
+        const arenaHull = document.getElementById('arena-hull');
+        const hypeLevel = document.getElementById('hype-level');
+        let multiplier = 1.0;
 
-            if (closeBtn) closeBtn.addEventListener('click', closeHighlight);
+        if (closeBtn) closeBtn.addEventListener('click', closeHighlight);
 
-            if (hypeBtn) {
-                hypeBtn.addEventListener('click', function() {
-                    multiplier += 0.5;
-                    hypeLevel.textContent = multiplier.toFixed(1) + 'X HYPE';
-                    
-                    playSound('cheer');
-                    
-                    arenaHull.classList.add('shake-active');
-                    setTimeout(() => { arenaHull.classList.remove('shake-active'); }, 300);
-                });
-            }
-
-            document.querySelectorAll('.filter-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-                    this.classList.add('active');
-                    const btnIndex = this.getAttribute('data-index');
-                    if (slider) slider.style.transform = 'translateX(calc(' + btnIndex * 100 + '% + ' + (btnIndex * 2.5) + 'px))';
-                    const targetFilter = this.getAttribute('data-filter');
-                    
-                    if (targetFilter === 'all') {
-                        videoZone.classList.remove('hidden-zone'); imageZone.classList.remove('hidden-zone');
-                    } else if (targetFilter === 'video') {
-                        videoZone.classList.remove('hidden-zone'); imageZone.classList.add('hidden-zone');
-                    } else if (targetFilter === 'image') {
-                        videoZone.classList.add('hidden-zone'); imageZone.classList.remove('hidden-zone');
-                    }
-                });
+        if (hypeBtn) {
+            hypeBtn.addEventListener('click', function() {
+                multiplier += 0.5;
+                hypeLevel.textContent = multiplier.toFixed(1) + 'X HYPE';
+                playSound('cheer');
+                arenaHull.classList.add('shake-active');
+                setTimeout(() => { arenaHull.classList.remove('shake-active'); }, 300);
             });
+        }
 
-            populateZone('video-grid', videoMedia);
-            populateZone('image-grid', imageMedia);
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                const btnIndex = this.getAttribute('data-index');
+                if (slider) slider.style.transform = 'translateX(calc(' + btnIndex * 100 + '% + ' + (btnIndex * 2.5) + 'px))';
+                const targetFilter = this.getAttribute('data-filter');
+                
+                if (targetFilter === 'all') {
+                    videoZone.classList.remove('hidden-zone'); imageZone.classList.remove('hidden-zone');
+                } else if (targetFilter === 'video') {
+                    videoZone.classList.remove('hidden-zone'); imageZone.classList.add('hidden-zone');
+                } else if (targetFilter === 'image') {
+                    videoZone.classList.add('hidden-zone'); imageZone.classList.remove('hidden-zone');
+                }
+            });
         });
+
+        // Instant Paint Run Calls
+        populateZone('video-grid', videoMedia);
+        populateZone('image-grid', imageMedia);
     </script>
 </body>
 </html>
